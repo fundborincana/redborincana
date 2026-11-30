@@ -46,13 +46,15 @@ export default function ContactoDirecto({ tema = "general" }: { tema?: TemaConta
             )}
             {PHONE_TEL && (
               <a href={`tel:${PHONE_TEL}`} className="cta-ghost contacto-link">
-                Llámanos al {PHONE_DISPLAY}
+                <span>
+                  Llámanos al <span className="contacto-numero">{PHONE_DISPLAY}</span>
+                </span>
               </a>
             )}
           </div>
           <p className="contacto-correo">
             También puedes escribirnos a{" "}
-            <a href="mailto:redborincana@fundacionborincana.org">redborincana@fundacionborincana.org</a>.
+            <a href="mailto:redborincana@fundacionborincana.org">redborincana@fundacionborincana.org</a>
           </p>
         </div>
       </div>

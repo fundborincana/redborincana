@@ -812,9 +812,65 @@ section {
 .contacto-correo a {
   color: var(--navy-800);
 }
+.contacto-numero {
+  white-space: nowrap;
+}
+.contacto-correo a {
+  overflow-wrap: anywhere;
+}
 @media (max-width: 600px) {
+  /* En el celular se quitan los márgenes laterales dobles (sección + .wrap) para ganar ancho. */
+  .intake,
+  .audiencias {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .intake .wrap,
+  .audiencias .wrap {
+    padding: 0;
+  }
   .contacto-inner {
-    padding: 28px 20px;
+    padding: 28px 16px;
+  }
+  .contacto-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .contacto-link {
+    justify-content: center;
+    text-align: center;
+  }
+  /* El correo va en su propia línea. */
+  .contacto-correo a {
+    display: block;
+    font-size: 13px;
+  }
+  /* Botones y enlaces largos pueden partirse en dos líneas en vez de salirse. */
+  .proceso-nota .cta-btn,
+  .page-hero .cta-btn {
+    white-space: normal;
+    text-align: center;
+  }
+  .faq-list a {
+    overflow-wrap: anywhere;
+  }
+}
+/* Teléfonos muy angostos: el encabezado se compacta para que logo, botón y menú quepan. */
+@media (max-width: 360px) {
+  .nav {
+    padding-left: 12px;
+    padding-right: 12px;
+    gap: 8px;
+  }
+  .nav .brand-logo {
+    height: 42px;
+  }
+  .nav-right {
+    gap: 8px;
+  }
+  .nav .nav-right .cta-btn {
+    padding: 8px 10px;
+    font-size: 12px;
   }
 }
 form .field {
@@ -1325,10 +1381,17 @@ footer {
   .utility-bar .util-left {
     display: none;
   }
+  /* Sin flex-wrap en columna: con él, el texto toma su ancho máximo y se sale de la tarjeta. */
   .aud-primary {
     flex-direction: column;
-    align-items: flex-start;
+    flex-wrap: nowrap;
+    align-items: stretch;
     text-align: left;
+    padding: 26px 22px;
+  }
+  .aud-primary a {
+    white-space: normal;
+    text-align: center;
   }
   .footer-cta {
     flex-direction: column;
