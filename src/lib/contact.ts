@@ -14,6 +14,14 @@ export const WHATSAPP_NUMBER = "19393004718";
 // Mensaje que ya aparece escrito cuando la persona abre el chat.
 export const WHATSAPP_MESSAGE = "Hola, quisiera información sobre Red Borincana.";
 
-export const whatsappHref = WHATSAPP_NUMBER
-  ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`
-  : "";
+// Enlace de WhatsApp con un mensaje inicial a escoger (por ejemplo, uno distinto para cooperativas o instaladores).
+export function whatsappLink(message: string = WHATSAPP_MESSAGE) {
+  return WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}` : "";
+}
+
+export const whatsappHref = whatsappLink();
+
+// Redes sociales del encabezado. Un valor vacío oculta su ícono, para no dejar enlaces que no llevan a ningún lado.
+export const INSTAGRAM_URL = "https://www.instagram.com/redborincana/";
+export const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61595811911572";
+export const LINKEDIN_URL = "https://pr.linkedin.com/company/fundacionborincana";

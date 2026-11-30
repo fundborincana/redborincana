@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import IntakeForm from "@/components/IntakeForm";
+import ContactoDirecto, { whatsappLinkParaTema } from "@/components/ContactoDirecto";
 
 export const metadata: Metadata = {
   title: "Instaladores — Red Borincana",
@@ -88,7 +88,7 @@ export default function Instaladores() {
           </div>
           <div className="proceso-grid count-4">
             {[
-              ["Envías tu información", "Completas el formulario con los datos básicos de tu compañía."],
+              ["Nos escribes", "Nos escribes por WhatsApp o nos llamas, y te decimos qué datos básicos de tu compañía necesitamos."],
               ["Revisamos tu perfil", "Confirmamos licencia, seguro e historial de proyectos."],
               ["Conversamos contigo", "Una llamada breve para conocer tu equipo y forma de trabajar."],
               ["Te sumas a la red", "Empiezas a recibir clientes orientados por Red Borincana."],
@@ -103,30 +103,13 @@ export default function Instaladores() {
         </div>
       </section>
 
-      <section className="intake" id="intake">
-        <div className="wrap">
-          <div className="intake-inner">
-            <div className="intake-grid">
-              <div className="intake-copy">
-                <h2>Solicita ser parte de la red</h2>
-                <p>Cuéntanos sobre tu compañía. Este es un primer contacto — no una solicitud formal ni un compromiso.</p>
-                <ul>
-                  <li>Respuesta en 2–3 días hábiles.</li>
-                  <li>Puede que te pidamos licencia, seguro y referencias más adelante.</li>
-                  <li>Tus datos se usan únicamente para evaluar tu solicitud.</li>
-                </ul>
-              </div>
-              <IntakeForm defaultInterest="Soy instalador" />
-            </div>
-          </div>
-        </div>
-      </section>
+      <ContactoDirecto tema="instalador" />
 
       <Footer
         ctaHeading="¿Tienes preguntas antes de aplicar?"
-        ctaSubtext="Escríbenos directamente y te orientamos."
-        ctaHref="mailto:redborincana@fundacionborincana.org"
-        ctaLabel="Escribir a Red Borincana →"
+        ctaSubtext="Escríbenos por WhatsApp o llámanos y te orientamos."
+        ctaHref={whatsappLinkParaTema("instalador") || "mailto:redborincana@fundacionborincana.org"}
+        ctaLabel="Escribir por WhatsApp →"
       />
     </>
   );

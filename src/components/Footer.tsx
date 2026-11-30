@@ -4,8 +4,8 @@ import { PHONE_DISPLAY, PHONE_TEL, whatsappHref } from "@/lib/contact";
 export default function Footer({
   ctaHeading = "Toma decisiones con información.",
   ctaSubtext = "Encuentra opciones que funcionen para ti.",
-  ctaHref = "/#intake",
-  ctaLabel = "Comenzar →",
+  ctaHref = "/solicitar-evaluacion",
+  ctaLabel = "Solicitar evaluación técnica →",
 }: {
   ctaHeading?: string;
   ctaSubtext?: string;
@@ -59,7 +59,6 @@ export default function Footer({
               Escríbenos por WhatsApp
             </a>
           )}
-          <a href="/#intake">Formulario de contacto</a>
         </div>
       </div>
       <div className="footer-bottom wrap">

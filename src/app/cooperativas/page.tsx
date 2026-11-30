@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import CooperativaForm from "@/components/CooperativaForm";
+import ContactoDirecto, { whatsappLinkParaTema } from "@/components/ContactoDirecto";
 
 export const metadata: Metadata = {
   title: "Cooperativas — Red Borincana",
@@ -21,8 +21,8 @@ export default function Cooperativas() {
           Te damos la evaluación técnica independiente que no tienes que construir internamente, para que puedas
           aprobar financiamiento solar con más seguridad y menos riesgo.
         </p>
-        <a href="#intake" className="cta-btn">
-          Conversemos →
+        <a href={whatsappLinkParaTema("cooperativa") || "#contacto"} className="cta-btn" target="_blank" rel="noopener noreferrer">
+          Conversemos por WhatsApp →
         </a>
       </div>
 
@@ -126,7 +126,7 @@ export default function Cooperativas() {
             ))}
           </div>
           <div className="proceso-nota">
-            <a href="#intake" className="cta-btn">
+            <a href={whatsappLinkParaTema("cooperativa") || "#contacto"} className="cta-btn" target="_blank" rel="noopener noreferrer">
               Quiero que mi cooperativa sea parte de la red →
             </a>
           </div>
@@ -167,30 +167,13 @@ export default function Cooperativas() {
         </div>
       </section>
 
-      <section className="intake" id="intake">
-        <div className="wrap">
-          <div className="intake-inner">
-            <div className="intake-grid">
-              <div className="intake-copy">
-                <h2>Cuéntanos sobre tu cooperativa</h2>
-                <p>Este es un primer contacto — no una solicitud formal ni un compromiso.</p>
-                <ul>
-                  <li>Respuesta en 2–3 días hábiles.</li>
-                  <li>No necesitas llegar con todo resuelto para empezar la conversación.</li>
-                  <li>Tus datos se usan únicamente para evaluar tu solicitud.</li>
-                </ul>
-              </div>
-              <CooperativaForm />
-            </div>
-          </div>
-        </div>
-      </section>
+      <ContactoDirecto tema="cooperativa" />
 
       <Footer
         ctaHeading="¿Tienes preguntas antes de sumarte?"
-        ctaSubtext="Escríbenos directamente y te orientamos."
-        ctaHref="mailto:redborincana@fundacionborincana.org"
-        ctaLabel="Escribir a Red Borincana →"
+        ctaSubtext="Escríbenos por WhatsApp o llámanos y te orientamos."
+        ctaHref={whatsappLinkParaTema("cooperativa") || "mailto:redborincana@fundacionborincana.org"}
+        ctaLabel="Escribir por WhatsApp →"
       />
     </>
   );

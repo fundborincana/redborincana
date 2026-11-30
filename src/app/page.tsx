@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import IntakeForm from "@/components/IntakeForm";
+import ContactoDirecto, { whatsappLinkParaTema } from "@/components/ContactoDirecto";
 
 export default function Home() {
   return (
@@ -243,7 +243,9 @@ export default function Home() {
               <div className="tag">Aún estoy explorando</div>
               <h3>No sé todavía por dónde empezar</h3>
               <p>Quiero entender qué es la energía solar, cuánto cuesta y cómo se financia — sin propuesta ni cooperativa todavía.</p>
-              <a href="#intake">Quiero orientación →</a>
+              <a href={whatsappLinkParaTema("general") || "#contacto"} target="_blank" rel="noopener noreferrer">
+                Escríbenos por WhatsApp →
+              </a>
             </div>
             <div className="aud-card">
               <div className="tag">Soy cooperativa</div>
@@ -316,24 +318,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="intake" id="intake">
-        <div className="wrap">
-          <div className="intake-inner">
-            <div className="intake-grid">
-              <div className="intake-copy">
-                <h2>Cuéntanos un poco sobre ti</h2>
-                <p>Este es un primer contacto, no una solicitud formal. Alguien de nuestro equipo se comunicará contigo para los próximos pasos.</p>
-                <ul>
-                  <li>Respuesta en 2–3 días hábiles.</li>
-                  <li>No compartas documentos sensibles todavía — solo información básica.</li>
-                  <li>Tus datos se usan únicamente para dar seguimiento a tu solicitud.</li>
-                </ul>
-              </div>
-              <IntakeForm />
-            </div>
-          </div>
-        </div>
-      </section>
+      <ContactoDirecto tema="general" />
 
       <Footer />
     </>
