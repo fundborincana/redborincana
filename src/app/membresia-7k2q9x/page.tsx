@@ -53,13 +53,14 @@ export default function Membresia() {
           <h2>Cómo funciona</h2>
           <ol>
             <li>
-              <strong>Escoges tu plan</strong> y continúas a la siguiente pantalla, donde está el botón de PayPal.
+              <strong>Escoges tu plan</strong> y continúas a la siguiente pantalla, donde pagas con tarjeta, banco o
+              PayPal.
             </li>
             <li>
-              <strong>Autorizas la suscripción en PayPal.</strong> No se te cobra en ese momento.
+              <strong>Autorizas la suscripción.</strong> No se te cobra en ese momento.
             </li>
             <li>
-              <strong>Pasados los {TRIAL_MONTHS} meses sin cargo</strong>, PayPal hace el primer cobro y lo repite
+              <strong>Pasados los {TRIAL_MONTHS} meses sin cargo</strong>, se hace el primer cobro y se repite
               automáticamente. Puedes cancelar antes y no se te cobra.
             </li>
           </ol>

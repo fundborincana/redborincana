@@ -1144,6 +1144,22 @@ form textarea {
 .membresia-info-inner li {
   margin-bottom: 8px;
 }
+.evaluacion-embed-card.pago-card {
+  padding: 24px;
+}
+.pago-card .pago-stripe {
+  display: block;
+  text-align: center;
+  white-space: normal;
+  padding: 14px 20px;
+  font-size: 16px;
+}
+.pago-separador {
+  text-align: center;
+  color: var(--ink-600);
+  font-size: 14px;
+  margin: 18px 0 14px;
+}
 .membresia-note {
   color: var(--ink-600);
   font-size: 14px;

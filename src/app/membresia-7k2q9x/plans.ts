@@ -22,7 +22,14 @@ export type Plan = {
   repeats: string; // "cada año"
   // ID del plan de suscripción en PayPal.
   paypalPlanId: string;
+  // Payment Link de Stripe para el mismo plan (URL pública, modo real). El periodo de prueba
+  // de 60 días se configura en el enlace dentro de Stripe.
+  stripeUrl: string;
 };
+
+// Enlace del portal de clientes de Stripe (empieza con https://billing.stripe.com/p/login/).
+// Mientras esté vacío, la página pide escribirnos para cancelar una suscripción de Stripe.
+export const STRIPE_PORTAL_URL = "";
 
 export const PLANS: Record<PlanSlug, Plan> = {
   anual: {
@@ -32,6 +39,7 @@ export const PLANS: Record<PlanSlug, Plan> = {
     per: "al año",
     repeats: "cada año",
     paypalPlanId: "P-5TU48967YF3133541NLJDTAI",
+    stripeUrl: "https://buy.stripe.com/bJe00j8IBaH6c98eUn6Na00",
   },
   mensual: {
     slug: "mensual",
@@ -40,6 +48,7 @@ export const PLANS: Record<PlanSlug, Plan> = {
     per: "al mes",
     repeats: "cada mes",
     paypalPlanId: "P-2HR301437U997492GNLJDWVY",
+    stripeUrl: "https://buy.stripe.com/aFa00jf6Zg1qa10fYr6Na01",
   },
 };
 

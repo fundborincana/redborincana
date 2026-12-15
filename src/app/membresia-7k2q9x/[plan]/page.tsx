@@ -9,6 +9,7 @@ import {
   INCLUDES_NOTE,
   PAYPAL_CLIENT_ID,
   PLANS,
+  STRIPE_PORTAL_URL,
   TRIAL_MONTHS,
   type PlanSlug,
 } from "../plans";
@@ -50,19 +51,30 @@ export default async function PlanPage({ params }: { params: Promise<{ plan: str
           <h2>Qué va a pasar</h2>
           <ol>
             <li>
-              <strong>Hoy:</strong> autorizas la suscripción en PayPal. No se te cobra en este momento.
+              <strong>Hoy:</strong> autorizas la suscripción. No se te cobra en este momento.
             </li>
             <li>
               <strong>Durante {TRIAL_MONTHS} meses:</strong> no hay ningún cargo.
             </li>
             <li>
-              <strong>Al terminar los {TRIAL_MONTHS} meses:</strong> PayPal cobra {plan.amount} y lo repite{" "}
+              <strong>Al terminar los {TRIAL_MONTHS} meses:</strong> se cobra {plan.amount} y se repite{" "}
               {plan.repeats} hasta que canceles.
             </li>
           </ol>
           <p>
-            Puedes cancelar cuando quieras desde tu cuenta de PayPal, en la sección de pagos automáticos. Si cancelas
-            antes de que terminen los {TRIAL_MONTHS} meses, no se te cobra.
+            Puedes cancelar cuando quieras. Si pagas con PayPal, desde tu cuenta de PayPal, en la sección de pagos
+            automáticos. Si pagas con tarjeta o banco (Stripe),{" "}
+            {STRIPE_PORTAL_URL ? (
+              <>
+                desde el <a href={STRIPE_PORTAL_URL}>portal de clientes</a>
+              </>
+            ) : (
+              <>
+                escribiéndonos a{" "}
+                <a href="mailto:redborincana@fundacionborincana.org">redborincana@fundacionborincana.org</a>
+              </>
+            )}
+            . Si cancelas antes de que terminen los {TRIAL_MONTHS} meses, no se te cobra.
           </p>
 
           {INCLUDES.length > 0 && (
@@ -78,8 +90,12 @@ export default async function PlanPage({ params }: { params: Promise<{ plan: str
           )}
 
           <h2>Cómo pagar</h2>
-          <p>Verás tres botones. Escoge el que te sirva:</p>
+          <p>Tienes dos formas de pagar. Usa solo una.</p>
           <ul>
+            <li>
+              <strong>Tarjeta o cuenta de banco (botón verde):</strong> te lleva a la página segura de Stripe, donde
+              escribes tu correo, tu nombre y el nombre de tu compañía. No necesitas crear una cuenta.
+            </li>
             <li>
               <strong>PayPal (amarillo):</strong> inicias sesión con el correo y la contraseña de tu cuenta de PayPal y
               confirmas la suscripción.
@@ -102,14 +118,18 @@ export default async function PlanPage({ params }: { params: Promise<{ plan: str
 
       <section className="evaluacion-embed">
         <div className="wrap">
-          <div className="evaluacion-embed-card">
+          <div className="evaluacion-embed-card pago-card">
+            <a href={plan.stripeUrl} className="cta-btn pago-stripe">
+              Pagar con tarjeta o banco →
+            </a>
+            <p className="pago-separador">o paga con PayPal</p>
             <PayPalSubscribeButton
               clientId={PAYPAL_CLIENT_ID}
               planId={plan.paypalPlanId}
               successHref={`${BASE_PATH}/gracias`}
             />
             <p className="membresia-note">
-              Pagas de forma segura con PayPal; Red Borincana no ve ni guarda los datos de tu tarjeta.
+              Pagas de forma segura con Stripe o PayPal; Red Borincana no ve ni guarda los datos de tu tarjeta.
             </p>
             <p className="membresia-note">
               <a href={BASE_PATH}>← Cambiar de plan</a>

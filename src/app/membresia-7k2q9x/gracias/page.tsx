@@ -13,10 +13,10 @@ export default function Gracias() {
 
       <div className="page-hero">
         <div className="kicker">Membresía</div>
-        <h1>Gracias, recibimos tu pago</h1>
+        <h1>Gracias, recibimos tu suscripción</h1>
         <p>
-          PayPal te enviará un recibo por correo. El equipo de Red Borincana confirmará tu membresía y se comunicará
-          contigo con los próximos pasos.
+          Hoy no se te cobra: tu primer cargo llega al terminar los meses sin cargo. El equipo de Red Borincana
+          confirmará tu membresía y se comunicará contigo con los próximos pasos.
         </p>
       </div>
 
