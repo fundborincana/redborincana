@@ -29,7 +29,7 @@ export type Plan = {
 
 // Enlace del portal de clientes de Stripe (empieza con https://billing.stripe.com/p/login/).
 // Mientras esté vacío, la página pide escribirnos para cancelar una suscripción de Stripe.
-export const STRIPE_PORTAL_URL = "";
+export const STRIPE_PORTAL_URL = "https://billing.stripe.com/p/login/bJe00j8IBaH6c98eUn6Na00";
 
 export const PLANS: Record<PlanSlug, Plan> = {
   anual: {

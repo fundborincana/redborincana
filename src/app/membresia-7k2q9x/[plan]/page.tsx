@@ -66,7 +66,8 @@ export default async function PlanPage({ params }: { params: Promise<{ plan: str
             automáticos. Si pagas con tarjeta o banco (Stripe),{" "}
             {STRIPE_PORTAL_URL ? (
               <>
-                desde el <a href={STRIPE_PORTAL_URL}>portal de clientes</a>
+                desde el <a href={STRIPE_PORTAL_URL}>portal de clientes</a> (entras con el correo que usaste al
+                suscribirte)
               </>
             ) : (
               <>
@@ -120,7 +121,7 @@ export default async function PlanPage({ params }: { params: Promise<{ plan: str
         <div className="wrap">
           <div className="evaluacion-embed-card pago-card">
             <a href={plan.stripeUrl} className="cta-btn pago-stripe">
-              Pagar con tarjeta o banco →
+              Pagar con tarjeta o banco (Stripe) →
             </a>
             <p className="pago-separador">o paga con PayPal</p>
             <PayPalSubscribeButton
